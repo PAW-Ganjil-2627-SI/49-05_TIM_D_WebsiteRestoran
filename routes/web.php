@@ -6,6 +6,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TambahController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CuacaMejaController;
 
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
@@ -15,6 +16,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
 });
+
+Route::get('/meja/cuaca', [CuacaMejaController::class, 'index'])->name('meja.cuaca');
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
