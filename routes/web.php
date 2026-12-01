@@ -1,9 +1,9 @@
-<?php
+code -r routes\web.php<?php
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
-
+git push
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
 
