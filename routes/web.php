@@ -7,10 +7,11 @@ use App\Http\Controllers\TambahController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WilayahController;
+use App\Http\Controllers\CuacaMejaController;
+
 
 Route::get('/wilayah', [WilayahController::class, 'index']);
 // Hanya guest (yang sudah login dialihkan ke '/')
-use App\Http\Controllers\CuacaMejaController;
 
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
@@ -57,7 +58,6 @@ Route::middleware('auth')->group(function () {
         Route::put('/tambah/{tambah}', [TambahController::class, 'update'])->name('tambah.update');
         Route::delete('/tambah/{tambah}', [TambahController::class, 'destroy'])->name('tambah.destroy');
     });
-});
 
     // Modul Master Meja
     Route::get('/meja/tambah', [MejaController::class, 'create'])
