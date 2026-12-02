@@ -3,7 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TambahController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WilayahController;
 
+Route::get('/wilayah', [WilayahController::class, 'index']);
 // Hanya guest (yang sudah login dialihkan ke '/')
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
