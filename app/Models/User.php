@@ -28,6 +28,11 @@ class User extends Authenticatable
         ];
     }
 
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

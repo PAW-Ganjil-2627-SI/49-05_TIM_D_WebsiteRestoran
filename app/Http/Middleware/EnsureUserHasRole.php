@@ -4,23 +4,24 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserHasRole
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  Closure(Request): (Response)  $next
-     */
-    public function handle(Request $request, Closure $next, string ...$roles): Response
-{
-    $user = $request->user();
+    public function handle(Request $request, Closure $next, string ...$roles)
+    {
+        $user = $request->user();
 
-    if (! $user || ! in_array($user->role, $roles, true)) {
-        abort(403, 'Kamu tidak punya akses ke halaman ini.');
+        // 1. Belum login? Arahkan ke halaman login
+        if (! $user) {
+            return redirect()->route('login');
+        }
+
+        // 2. Sudah login, tapi peran tidak sesuai? Tolak
+        if (! $user->hasRole(...$roles)) {
+            abort(403, 'Anda tidak memiliki hak akses untuk halaman ini.');
+        }
+
+        // 3. Lolos: lanjut ke controller
+        return $next($request);
     }
-
-    return $next($request);
-}
 }
