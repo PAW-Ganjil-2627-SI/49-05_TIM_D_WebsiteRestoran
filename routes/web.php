@@ -1,9 +1,10 @@
-code -r routes\web.php<?php
+
+<?php
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
-git push
+
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
 
@@ -18,9 +19,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,staff')->group(function () {
         Route::get('/supplier/tambah', [SupplierController::class, 'create'])->name('supplier.create');
         Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
+
         Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])
             ->name('supplier.edit')
             ->can('update', 'supplier');
+
         Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])
             ->name('supplier.update')
             ->can('update', 'supplier');
