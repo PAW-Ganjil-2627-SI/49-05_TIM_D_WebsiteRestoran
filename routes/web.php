@@ -7,6 +7,7 @@ use App\Http\Controllers\TambahController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CuacaMejaController;
+use App\Http\Controllers\MenuController;
 
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
@@ -19,8 +20,20 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/meja/cuaca', [CuacaMejaController::class, 'index'])->name('meja.cuaca');
 
+Route::get('/daftar-menu', [MenuController::class, 'daftar'])->name('menu.daftar');
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Modul Buku Menu
+    Route::get('/menu/tambah', [MenuController::class, 'tambah'])->name('menu.tambah');
+    Route::post('/menu', [MenuController::class, 'store'])->name('menu.store');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])->name('menu.edit');
+        Route::put('/menu/{id}', [MenuController::class, 'update'])->name('menu.update');
+        Route::delete('/menu/{id}', [MenuController::class, 'hapus'])->name('menu.hapus');
+    });
 
     // Modul Supplier Bahan Baku
     Route::middleware('role:admin,staff')->group(function () {
