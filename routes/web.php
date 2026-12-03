@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -6,13 +7,24 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\TambahController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\WilayahController;
 use App\Http\Controllers\CuacaMejaController;
 use App\Http\Controllers\MenuController;
 
+
+Route::get('/wilayah', [WilayahController::class, 'index']);
+// Hanya guest (yang sudah login dialihkan ke '/')
+
+// Halaman utama
 Route::get('/', [SupplierController::class, 'daftar'])->name('supplier.daftar');
 Route::get('/supplier', [SupplierController::class, 'daftar']);
 Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
 
+// Halaman Data Wilayah
+Route::get('/wilayah', [WilayahController::class, 'index'])
+    ->name('wilayah.index');
+
+// Authentication
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.proses');
@@ -39,22 +51,32 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin,staff')->group(function () {
         Route::get('/supplier/tambah', [SupplierController::class, 'create'])->name('supplier.create');
         Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
+        Route::get('/supplier/tambah', [SupplierController::class, 'create'])
+            ->name('supplier.create');
+
+        Route::post('/supplier', [SupplierController::class, 'store'])
+            ->name('supplier.store');
+
         Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])
             ->name('supplier.edit')
             ->can('update', 'supplier');
+
         Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])
             ->name('supplier.update')
             ->can('update', 'supplier');
     });
 
+    // Hak akses Admin untuk menghapus Supplier
     Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])
         ->name('supplier.destroy')
         ->middleware('role:admin')
         ->can('delete', 'supplier');
 
+    // Halaman khusus Admin
     Route::get('/admin/panel', fn () => view('panel'))
         ->middleware('can:akses-admin')
         ->name('admin.panel');
+});
 
     // Modul Pegawai
     Route::get('/pegawai', [TambahController::class, 'index'])->name('tambah.index');
