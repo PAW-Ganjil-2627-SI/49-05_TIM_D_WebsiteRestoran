@@ -36,6 +36,8 @@ Route::middleware('auth')->group(function () {
 
     // Modul Supplier Bahan Baku
     Route::middleware('role:admin,staff')->group(function () {
+        Route::get('/supplier/tambah', [SupplierController::class, 'create'])->name('supplier.create');
+        Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
         Route::get('/supplier/tambah', [SupplierController::class, 'create'])
             ->name('supplier.create');
 
@@ -61,6 +63,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/panel', fn () => view('panel'))
         ->middleware('can:akses-admin')
         ->name('admin.panel');
+});
 
     // Modul Pegawai
     Route::get('/pegawai', [TambahController::class, 'index'])->name('tambah.index');
