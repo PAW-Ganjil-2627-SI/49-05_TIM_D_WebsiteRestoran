@@ -23,5 +23,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('kelola-pegawai', fn (User $user) => $user->hasRole('admin'));
 
         Gate::define('tambah-meja', fn (User $user) => $user->hasRole('admin'));
+
+        Gate::define('manage-menu', fn (User $user) => $user->hasRole('admin'));
     }
 }

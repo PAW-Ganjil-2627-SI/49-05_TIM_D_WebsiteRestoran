@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -9,9 +8,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\WilayahController;
 use App\Http\Controllers\CuacaMejaController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\WilayahSupplierController;
 
 
-Route::get('/wilayah', [WilayahController::class, 'index']);
 // Hanya guest (yang sudah login dialihkan ke '/')
 
 // Halaman utama
@@ -22,6 +22,8 @@ Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
 // Halaman Data Wilayah
 Route::get('/wilayah', [WilayahController::class, 'index'])
     ->name('wilayah.index');
+Route::get('/wilayah-supplier', [WilayahSupplierController::class, 'index'])
+    ->name('wilayah.supplier');
 
 // Authentication
 Route::middleware('guest')->group(function () {
@@ -31,18 +33,25 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/meja/cuaca', [CuacaMejaController::class, 'index'])->name('meja.cuaca');
 
+Route::get('/daftar-menu', [MenuController::class, 'daftar'])->name('menu.daftar');
+
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Modul Buku Menu
+    Route::get('/menu/tambah', [MenuController::class, 'tambah'])->name('menu.tambah');
+    Route::post('/menu', [MenuController::class, 'store'])->name('menu.store');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/menu/{id}/edit', [MenuController::class, 'edit'])->name('menu.edit');
+        Route::put('/menu/{id}', [MenuController::class, 'update'])->name('menu.update');
+        Route::delete('/menu/{id}', [MenuController::class, 'hapus'])->name('menu.hapus');
+    });
 
     // Modul Supplier Bahan Baku
     Route::middleware('role:admin,staff')->group(function () {
         Route::get('/supplier/tambah', [SupplierController::class, 'create'])->name('supplier.create');
         Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
-        Route::get('/supplier/tambah', [SupplierController::class, 'create'])
-            ->name('supplier.create');
-
-        Route::post('/supplier', [SupplierController::class, 'store'])
-            ->name('supplier.store');
 
         Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])
             ->name('supplier.edit')
@@ -98,7 +107,6 @@ Route::middleware('auth')->group(function () {
         ->name('meja.destroy')
         ->middleware('role:admin')
         ->can('delete', 'meja');
-});
 
 Route::get('/tes-koneksi', function () {
     try {
