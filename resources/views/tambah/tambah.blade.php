@@ -47,7 +47,7 @@
                 <input type="text" name="nomor" class="form-control" placeholder="Masukkan Nomor" value="{{ old('nomor') }}" required>
             </div>
             <button type="submit" class="btn btn-success">Simpan</button>
-            <a href="{{ route('tambah.daftar') }}" class="btn btn-secondary">Batal</a>
+            <a href="{{ route('tambah.index') }}" class="btn btn-secondary">Batal</a>
         </form>
     </div>
 </body>

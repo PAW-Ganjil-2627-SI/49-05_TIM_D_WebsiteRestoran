@@ -72,7 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/admin/panel', fn () => view('panel'))
         ->middleware('can:akses-admin')
         ->name('admin.panel');
-});
+
 
     // Modul Pegawai
     Route::get('/pegawai', [TambahController::class, 'index'])->name('tambah.index');
@@ -107,6 +107,7 @@ Route::middleware('auth')->group(function () {
         ->name('meja.destroy')
         ->middleware('role:admin')
         ->can('delete', 'meja');
+});
 
 Route::get('/tes-koneksi', function () {
     try {

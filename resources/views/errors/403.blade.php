@@ -10,4 +10,3 @@
     <a href="{{ route('supplier.daftar') }}">Kembali</a>
 </body>
 </html>
-</html>

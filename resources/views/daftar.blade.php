@@ -1,69 +1,57 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Judul Halaman</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
-</head>
-<body>  
+@extends('layouts.app')
 
-<h1>Daftar Supplier</h1>
+@section('title', 'Daftar Supplier')
 
-<div class="toolbar">
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Daftar Supplier Bahan Baku</h4>
     @auth
         @if (auth()->user()->hasRole('admin', 'staff'))
-            <a href="{{ route('supplier.create') }}">+ Tambah Supplier</a>
+            <a href="{{ route('supplier.create') }}" class="btn btn-warning btn-sm fw-bold">+ Tambah Supplier</a>
         @endif
-
-        @can('akses-admin')
-            <a href="{{ route('admin.panel') }}">Admin Panel</a>
-        @endcan
-
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit">Logout</button>
-        </form>
-    @else
-        <a href="{{ route('login') }}">Login</a>
     @endauth
 </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nama</th>
-            <th>Alamat</th>
-            <th>Telepon</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($suppliers as $supplier)
+<div class="table-responsive bg-white p-3 border rounded shadow-sm">
+    <table class="table table-bordered table-striped align-middle m-0">
+        <thead class="table-light">
             <tr>
-                <td>{{ $supplier->ID_Perusahaan }}</td>
-                <td>{{ $supplier->Nama_Supplier }}</td>
-                <td>{{ $supplier->Alamat }}</td>
-                <td>{{ $supplier->No_Telepon }}</td>
-                <td class="aksi">
-                    @can('update', $supplier)
-                        <a href="{{ route('supplier.edit', $supplier) }}">Edit</a>
-                    @endcan
-
-                    @can('delete', $supplier)
-                        <form action="{{ route('supplier.destroy', $supplier) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Hapus</button>
-                        </form>
-                    @endcan
-                </td>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Alamat</th>
+                <th>Telepon</th>
+                @auth <th>Aksi</th> @endauth
             </tr>
-        @endforeach
-    </tbody>
-</table>
-
-</body>
-</html>
+        </thead>
+        <tbody>
+            @forelse ($suppliers as $supplier)
+                <tr>
+                    <td>{{ $supplier->ID_Perusahaan }}</td>
+                    <td>{{ $supplier->Nama_Supplier }}</td>
+                    <td>{{ $supplier->Alamat }}</td>
+                    <td>{{ $supplier->No_Telepon }}</td>
+                    @auth
+                        <td>
+                            @can('update', $supplier)
+                                <a href="{{ route('supplier.edit', $supplier) }}" class="btn btn-warning btn-sm">Edit</a>
+                            @endcan
+                            @can('delete', $supplier)
+                                <form action="{{ route('supplier.destroy', $supplier) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('Yakin ingin menghapus supplier ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                </form>
+                            @endcan
+                        </td>
+                    @endauth
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="{{ Auth::check() ? 5 : 4 }}" class="text-center text-muted">Belum ada data supplier.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+@endsection
