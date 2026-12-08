@@ -1,20 +1,24 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Http;
-use Illuminate\Http\Request;
 
 class WilayahController extends Controller
 {
     public function index()
-{
-    $response = Http::withoutVerifying()->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+    {
+        $provinces = [];
 
-    $json = $response->json();
-
-    $provinces = $json;          
+        try {
+            $response = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+            if ($response->successful()) {
+                $provinces = $response->json() ?? [];
+            }
+        } catch (\Throwable $e) {
+            $provinces = [];
+        }
 
         return view('tambah.wilayah', compact('provinces'));
-}
-
+    }
 }

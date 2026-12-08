@@ -1,48 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Master Meja & Area - Restoran Kelompok 4</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</head>
-<body>
-    <!-- NAVBAR -->
-    <div class="navbar navbar-dark";>
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('meja.index') }}">Restoran Kelompok 4</a>
-            
-            <div class="d-flex align-items-center">
-                @auth
-                    @can('tambah-meja')
-                        <a href="{{ route('meja.create') }}" class="btn btn-gold btn-sm fw-bold me-2">Tambah Meja</a>
-                    @endcan
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline mb-0">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-light btn-sm">
-                            Logout ({{ Auth::user()->username }})
-                        </button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="btn btn-gold btn-sm fw-bold">Login</a>
-                @endauth
-            </div>
-        </div>
-    </div>
+@extends('layouts.app')
 
+@section('title', 'Master Meja & Area')
+
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Daftar Meja</h4>
+    @can('tambah-meja')
+        <a href="{{ route('meja.create') }}" class="btn btn-warning btn-sm fw-bold">+ Tambah Meja</a>
+    @endcan
+</div>
+
+<div class="table-responsive bg-white p-3 border rounded shadow-sm">
     <!-- DAFTAR MEJA -->
-    <div class="container mt-4 text-dark">
-        @if(session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
-        <div class="kotak-meja">
-            <div class="mb-3">
-                <h4 class="heading">Daftar Meja</h4>
-            </div>
-
             <table class="table table-bordered">
                 <thead class="table-light">
                     <tr class="text-center align-middle">
@@ -99,5 +68,5 @@
             </table>
         </div>
     </div>
-</body>
-</html>
+</div>
+@endsection

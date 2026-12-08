@@ -1,56 +1,16 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Menu - Restoran Kelompok 4</title>
+@section('title', 'Daftar Menu')
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold mb-0">Daftar Menu</h4>
+    @auth
+        <a href="{{ route('menu.tambah') }}" class="btn btn-warning btn-sm fw-bold">+ Tambah Menu</a>
+    @endauth
+</div>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{{ url('/daftar-menu') }}">
-            Restoran Kelompok 4
-        </a>
-
-        <div class="d-flex align-items-center gap-3">
-            @auth
-                <span class="text-white">
-                    Halo, {{ Auth::user()->username }}
-                </span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Logout
-                    </button>
-                </form>
-            @else
-                <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">
-                    Login
-                </a>
-            @endauth
-        </div>
-    </div>
-</nav>
-
-<div class="container py-5">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Daftar Menu</h2>
-
-        @auth
-            <a href="{{ route('menu.tambah') }}" class="btn btn-gold">
-                + Tambah Menu
-            </a>
-        @endauth
-    </div>
-
+<div class="table-responsive bg-white p-3 border rounded shadow-sm">
     <div class="table-responsive">
         <table class="table table-bordered table-striped table-hover align-middle">
 
@@ -130,10 +90,5 @@
 
         </table>
     </div>
-
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+@endsection

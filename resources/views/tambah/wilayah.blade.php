@@ -1,15 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Wilayah Indonesia</title>
-</head>
-<body>
-    <h1>Data Wilayah Indonesia</h1>
+@extends('layouts.app')
 
-    @foreach ($provinces as $item)
-        <p>{{ $item['name'] }}</p>
-    @endforeach
-</body>
-</html>
+@section('title', 'Data Wilayah Indonesia')
+
+@section('content')
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="fw-bold mb-2">Data Wilayah Indonesia</h4>
+        <p class="text-muted">Jumlah provinsi: {{ is_array($provinces) ? count($provinces) : 0 }}</p>
+        <ul class="list-group">
+            @forelse ($provinces ?? [] as $item)
+                <li class="list-group-item">{{ $item['name'] ?? '-' }}</li>
+            @empty
+                <li class="list-group-item text-muted">Data wilayah tidak tersedia.</li>
+            @endforelse
+        </ul>
+    </div>
+</div>
+@endsection

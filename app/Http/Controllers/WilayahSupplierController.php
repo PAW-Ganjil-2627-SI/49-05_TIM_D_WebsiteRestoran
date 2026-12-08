@@ -8,11 +8,17 @@ class WilayahSupplierController extends Controller
 {
     public function index()
     {
-        $response = Http::get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+        $daftarProvinsi = [];
 
-        $json = $response->json();
+        try {
+            $response = Http::timeout(5)->get('https://www.emsifa.com/api-wilayah-indonesia/api/provinces.json');
+            if ($response->successful()) {
+                $daftarProvinsi = $response->json() ?? [];
+            }
+        } catch (\Throwable $e) {
+            $daftarProvinsi = [];
+        }
 
-        $daftarProvinsi = $json ?? [];
         $total = count($daftarProvinsi);
 
         return view('wilayah-supplier', compact('total', 'daftarProvinsi'));

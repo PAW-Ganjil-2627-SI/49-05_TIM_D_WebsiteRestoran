@@ -1,62 +1,19 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Pegawai - Kelompok 4</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1d1d1d;">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('tambah.index') }}">Daftar Pegawai Kelompok 4</a>
+@extends('layouts.app')
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+@section('title', 'Daftar Pegawai')
 
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    @auth
-                        <!-- Tamabah Admin -->
-                        @can('kelola-pegawai')
-                            <li class="nav-item me-2">
-                                <a href="{{ route('tambah.daftar') }}" class="btn btn-success btn-sm">Tambah Pegawai</a>
-                            </li>
-                        @endcan
+@section('content')
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Daftar Pegawai Kelompok 4</h4>
+        <p class="text-muted small mb-0">Rekapitulasi data pegawai yang terdaftar di dalam sistem.</p>
+    </div>
+    @can('kelola-pegawai')
+        <a href="{{ route('tambah.daftar') }}" class="btn btn-success btn-sm">+ Tambah Pegawai</a>
+    @endcan
+</div>
 
-                        <!-- Tombol Logout -->
-                        <li class="nav-item">
-                            <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                @csrf
-                                <button type="submit" class="btn btn-outline-light btn-sm">
-                                    Logout ({{ Auth::user()->username }})
-                                </button>
-                            </form>
-                        </li>
-                    @else
-                        <!-- Tombol Login -->
-                        <li class="nav-item">
-                            <a class="btn btn-outline-light btn-sm px-3" href="{{ route('login') }}">Login</a>
-                        </li>
-                    @endauth
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container py-5">
-        <div class="mb-4">
-            <h3 class="fw-bold">Daftar Pegawai Kelompok 4</h3>
-            <p class="text-muted">Rekapitulasi data pegawai yang terdaftar di dalam sistem.</p>
-        </div>
-
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
-        <div class="table-responsive bg-white p-3 border rounded-1 shadow-sm">
+<div class="table-responsive bg-white p-3 border rounded shadow-sm">
             <table class="table table-bordered table-striped align-middle m-0">
                 <thead class="table-light">
                     <tr>
@@ -104,6 +61,5 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+</div>
+@endsection

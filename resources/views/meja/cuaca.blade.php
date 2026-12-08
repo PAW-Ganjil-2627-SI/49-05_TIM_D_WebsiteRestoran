@@ -1,11 +1,37 @@
-<h1>Prakiraan Cuaca Area Meja Restoran</h1>
+@extends('layouts.app')
 
-<p>Lokasi: {{ $lokasi }}</p>
+@section('title', 'Prakiraan Cuaca Area Meja')
 
-@foreach ($daftarCuaca as $item)
-    <p>
-        Waktu: {{ $item['local_datetime'] }} | 
-        Cuaca: {{ $item['weather_desc'] }} | 
-        Suhu: {{ $item['t'] }} °C
-    </p>
-@endforeach
+@section('content')
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="fw-bold mb-2">Prakiraan Cuaca Area Meja Restoran</h4>
+        <p class="text-muted"><strong>Lokasi:</strong> {{ $lokasi }}</p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle m-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Cuaca</th>
+                        <th>Suhu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($daftarCuaca as $item)
+                        <tr>
+                            <td>{{ $item['local_datetime'] ?? '-' }}</td>
+                            <td>{{ $item['weather_desc'] ?? '-' }}</td>
+                            <td>{{ $item['t'] ?? '-' }} °C</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">Data cuaca tidak tersedia.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@endsection
