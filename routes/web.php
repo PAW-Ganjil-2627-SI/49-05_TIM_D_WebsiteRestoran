@@ -117,3 +117,7 @@ Route::get('/tes-koneksi', function () {
         return 'DB gagal connect: ' . $e->getMessage();
     }
 })->withoutMiddleware('web');
+
+Route::get('/api/meja', function () {
+    return \App\Models\Meja::all();
+});
