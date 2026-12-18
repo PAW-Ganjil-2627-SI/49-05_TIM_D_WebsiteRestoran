@@ -47,7 +47,6 @@ form {
     border-radius: 6px;
 }
 
-/* Tombol utama */
 .btn-primary {
     background-color: #087A45;
     border-color: #087A45;
@@ -58,7 +57,6 @@ form {
     border-color: #065f37;
 }
 
-/* Tombol Gold */
 .btn-gold {
     background-color: #C99A24 !important;
     border-color: #C99A24 !important;
